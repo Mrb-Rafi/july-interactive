@@ -1,0 +1,92 @@
+{
+  "one": {
+    "file": "Protest_in_Bangladesh_13.jpg",
+    "width": 3840,
+    "height": 2891,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  },
+  "cartridge": {
+    "file": "Anti-discrimination_Students_Movement_covered_by_Project_Korikath_108.jpg",
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  },
+  "headband": {
+    "file": "Moments_of_violence_during_anti-discrimination_student_protests_40.jpg",
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  },
+  "slingshot": {
+    "file": "Moments_of_violence_during_anti-discrimination_student_protests_19.jpg",
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  },
+  "chair": {
+    "file": "Moments_of_violence_during_anti-discrimination_student_protests_10.jpg",
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  },
+  "chanting": {
+    "file": "Moments_of_violence_during_anti-discrimination_student_protests_26.jpg",
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  },
+  "police": {
+    "file": "Moments_of_violence_during_anti-discrimination_student_protests_17.jpg",
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  },
+  "iconic": {
+    "file": "7.Bangladesh_quota_reform_movement_2024.jpg",
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  },
+  "rally": {
+    "file": "People_celebrating_victory_after_one_point_movement_in_Malibag,_Dhaka_19.jpg",
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  }
+}

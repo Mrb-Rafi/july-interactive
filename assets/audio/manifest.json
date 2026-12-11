@@ -1,0 +1,28 @@
+{
+  "files": {
+    "day-city": "day-city.mp3",
+    "night": "night.mp3",
+    "helicopter-night": "helicopter-night.mp3",
+    "blackout": "blackout.mp3",
+    "drone": "drone.mp3",
+    "crowd-distant": "crowd-distant.mp3",
+    "crowd-chant": "crowd-chant.mp3",
+    "victory": "victory.mp3",
+    "dawn": "dawn.mp3",
+    "typing": "typing.mp3",
+    "strike": "strike.mp3",
+    "accept": "accept.mp3",
+    "reject": "reject.mp3",
+    "offline": "offline.mp3",
+    "dial-ring": "dial-ring.mp3",
+    "dial-fail": "dial-fail.mp3",
+    "dial-connect": "dial-connect.mp3",
+    "phone-buzz": "phone-buzz.mp3",
+    "slot-click": "slot-click.mp3",
+    "profile-flip": "profile-flip.mp3",
+    "counter-tick": "counter-tick.mp3",
+    "notification": "notification.mp3",
+    "stamp": "stamp.mp3",
+    "cheer-cut": "cheer-cut.mp3"
+  }
+}
