@@ -36,7 +36,7 @@ RATE = 22050
 
 # cue: (Commons file, start s, length s, kind)   kind: "loop" or "shot"
 PICKS = {
-    "day-city":      ("Main Street (Gravity Sound).wav", 10, 40, "loop"),
+    "day-city":      ("Sagetyrtle - citystreet3 (cc0) (freesound).mp3", 20, 40, "loop"),
     "night":         ("Night original format.wav", 0, 28, "loop"),
     "blackout":      ("Air conditioner hum (Gravity Sound).wav", 1, 12, "loop"),
     "drone":         ("Drone (Gravity Sound).wav", 5, 45, "loop"),
@@ -53,6 +53,7 @@ PICKS = {
     "counter-tick":  ("Deep hit (Gravity Sound).wav", 0, 1.2, "shot"),
     "notification":  ("Notification 3 (Gravity Sound).wav", 0, 0.4, "shot"),
     "stamp":         ("Smack stick once (Gravity Sound).wav", 0, 0.6, "shot"),
+    "knock":         ("Knock on door.wav", 0, 3.7, "shot"),
     "cheer-cut":     ("277021 sandermotions applause-2.wav", 0, 5, "shot"),
 }
 # The helicopter is laid over the night crickets.
@@ -203,7 +204,7 @@ def video_audio(path, af=None):
 
 def source(meta, af=None):
     path = download(meta)
-    return video_audio(path, af) if path.suffix.lower() in (".webm", ".ogv", ".mp4") else path
+    return path if path.suffix.lower() == ".wav" and not af else video_audio(path, af)
 
 
 def cut(path, start, length):
@@ -358,6 +359,7 @@ def end_card():
             continue
         seen.add(c["title"])
         name = re.sub(r"\s*\(Gravity Sound\)|\.(wav|ogg|mp3|flac|webm|ogv)$|^\d+\s+\w+\s+", "", c["title"]).replace("-", " ")
+        name = re.sub(r"\((cc0|cc[- ]by(?:[- ]sa)?|freesound)\)", "", name, flags=re.I)
         name = re.sub(r"\s+", " ", name).strip()
         lic = escape(c["licence"])
         lic_html = f'<a href="{escape(c["licence_url"])}">{lic}</a>' if c.get("licence_url") else lic

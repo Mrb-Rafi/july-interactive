@@ -1,11 +1,11 @@
 [
   {
     "cue": "day-city",
-    "title": "Main Street (Gravity Sound).wav",
-    "author": "Gravity Sound",
-    "licence": "CC BY 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Main_Street_(Gravity_Sound).wav"
+    "title": "Sagetyrtle - citystreet3 (cc0) (freesound).mp3",
+    "author": "sagetyrtle",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Sagetyrtle_-_citystreet3_(cc0)_(freesound).mp3"
   },
   {
     "cue": "night",
@@ -134,6 +134,14 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Smack_stick_once_(Gravity_Sound).wav"
+  },
+  {
+    "cue": "knock",
+    "title": "Knock on door.wav",
+    "author": "Asud12",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Knock_on_door.wav"
   },
   {
     "cue": "cheer-cut",

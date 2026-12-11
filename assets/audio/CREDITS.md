@@ -13,13 +13,14 @@ Files were cut, mixed to mono, resampled and levelled for the site.
 | `crowd-distant` | Student protester demanding step-down of Sheikh Hasina in Rangpur Sadar.webm | Utsab | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Student_protester_demanding_step-down_of_Sheikh_Hasina_in_Rangpur_Sadar.webm |
 | `crowd-distant` | 360703 eguobyte large-crowd-medium-distance-stereo.wav | eguobyte | CC0 | https://commons.wikimedia.org/wiki/File:360703_eguobyte_large-crowd-medium-distance-stereo.wav |
 | `dawn` | Forest ambience (Gravity Sound).wav | Gravity Sound | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Forest_ambience_(Gravity_Sound).wav |
-| `day-city` | Main Street (Gravity Sound).wav | Gravity Sound | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Main_Street_(Gravity_Sound).wav |
+| `day-city` | Sagetyrtle - citystreet3 (cc0) (freesound).mp3 | sagetyrtle | CC0 | https://commons.wikimedia.org/wiki/File:Sagetyrtle_-_citystreet3_(cc0)_(freesound).mp3 |
 | `dial-connect` | Made from tones for this site | Red July | CC0 | tools/fetch_sounds.py |
 | `dial-fail` | Made from tones for this site | Red July | CC0 | tools/fetch_sounds.py |
 | `dial-ring` | Made from tones for this site | Red July | CC0 | tools/fetch_sounds.py |
 | `drone` | Drone (Gravity Sound).wav | Gravity Sound | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Drone_(Gravity_Sound).wav |
 | `helicopter-night` | Helicopter flying overhead.wav | Doggo19292 | Attribution | https://commons.wikimedia.org/wiki/File:Helicopter_flying_overhead.wav |
 | `helicopter-night` | Night original format.wav | Fortunamarco2003 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Night_original_format.wav |
+| `knock` | Knock on door.wav | Asud12 | CC0 | https://commons.wikimedia.org/wiki/File:Knock_on_door.wav |
 | `night` | Night original format.wav | Fortunamarco2003 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Night_original_format.wav |
 | `notification` | Notification 3 (Gravity Sound).wav | Gravity Sound | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Notification_3_(Gravity_Sound).wav |
 | `offline` | Static B.wav | Oreocooke | CC0 | https://commons.wikimedia.org/wiki/File:Static_B.wav |

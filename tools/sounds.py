@@ -22,7 +22,7 @@ CUES = [
     "typing", "strike", "accept", "reject", "offline",
     "dial-ring", "dial-fail", "dial-connect", "phone-buzz",
     "slot-click", "profile-flip", "counter-tick", "notification",
-    "stamp", "cheer-cut",
+    "stamp", "cheer-cut", "knock",
 ]
 
 

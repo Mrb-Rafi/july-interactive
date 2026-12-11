@@ -27,6 +27,14 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function sfx(n, mode) { var S = window.RedJulySound; if (S) S[mode || 'play'](n); }
 
+  // A knock at the door when the scene first comes into view.
+  if ('IntersectionObserver' in window) {
+    var knockIO = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { knockIO.disconnect(); sfx('knock'); }
+    }, { threshold: 0.5 });
+    knockIO.observe(host);
+  }
+
   function svgMark(key, n) {
     return '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" style="transform:rotate(' + TILT[n] + 'deg)">' +
       '<path d="' + GLYPHS[key].d + '"/></svg>';
@@ -91,6 +99,7 @@
     if (selected === door) { selected = null; host.classList.remove('has-selection'); return; }
     selected = door;
     door.classList.add('is-selected');
+    sfx('knock');
     door.setAttribute('aria-pressed', 'true');
     host.classList.add('has-selection');
     announce(GLYPHS[door.dataset.key].label + ' selected. Now choose a group.');

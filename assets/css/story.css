@@ -309,14 +309,18 @@ h3 {
   max-width: 24rem;
   text-align: right;
 }
-.scene-cover .photo-cover img { object-position: 55% 30%; }
+.scene-cover .photo-cover img { object-position: 61% 30%; }
 .scene-cover .photo-cover::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(10 8 6 / .92) 0%, rgb(10 8 6 / .78) 55%, rgb(10 8 6 / .5) 85%, rgb(10 8 6 / .55) 100%);
+  /* A spotlight on the raised finger (position set by story.js), and shade only where the words sit. */
+  background:
+    radial-gradient(circle at var(--fx, 61%) var(--fy, 30%), rgb(10 8 6 / 0) 0, rgb(10 8 6 / 0) var(--fr, 7rem), rgb(10 8 6 / .62) calc(var(--fr, 7rem) * 2.6)),
+    linear-gradient(to top, rgb(10 8 6 / .9) 0%, rgb(10 8 6 / .72) 38%, rgb(10 8 6 / 0) 62%);
   pointer-events: none;
 }
+.scene-cover .photo-cover img { filter: contrast(1.08) saturate(1.1); }
 .scene-cover .photo-cover figcaption {
   z-index: 1;
   color: #D9D2C7;
@@ -327,6 +331,33 @@ h3 {
   --accent: #FF5A4E;
   --surface: rgb(255 255 255 / .1);
 }
+/* Phones: the photo becomes a band at the top, so the raised finger is never under the words. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .scene-cover { background: #0A0806; }
+  .scene-cover .photo-cover { inset: 0 0 auto 0; height: 60svh; }
+  .scene-cover .photo-cover::after {
+    background:
+      radial-gradient(circle at var(--fx, 61%) var(--fy, 30%), rgb(10 8 6 / 0) 0, rgb(10 8 6 / 0) var(--fr, 5rem), rgb(10 8 6 / .6) calc(var(--fr, 5rem) * 2.4)),
+      linear-gradient(to top, #0A0806 0%, rgb(10 8 6 / .85) 22%, rgb(10 8 6 / 0) 50%);
+  }
+  .scene-cover .photo-cover figcaption {
+    top: auto;
+    bottom: calc(-40svh + 1rem);
+    font-size: .75rem;
+    max-width: 12.5rem;
+  }
+}
+/* Wider screens: words on the left, the raised finger free on the right. */
+@media (min-width: 701px), (orientation: landscape) {
+  .scene-cover .cover-text { margin-left: clamp(1rem, 5vw, 5rem); max-width: min(40rem, 52vw); }
+  .scene-cover .photo-cover::after {
+    background:
+      radial-gradient(circle at var(--fx, 61%) var(--fy, 30%), rgb(10 8 6 / 0) 0, rgb(10 8 6 / 0) var(--fr, 7rem), rgb(10 8 6 / .6) calc(var(--fr, 7rem) * 2.6)),
+      linear-gradient(to right, rgb(10 8 6 / .88) 0%, rgb(10 8 6 / .7) 38%, rgb(10 8 6 / 0) 55%),
+      linear-gradient(to top, rgb(10 8 6 / .7) 0%, rgb(10 8 6 / 0) 40%);
+  }
+}
+.cover h1, .scene-cover h1 { text-shadow: 0 2px 18px rgb(0 0 0 / .55); }
 .cover-text {
   position: relative;
   max-width: 48rem;
@@ -355,17 +386,15 @@ h3 {
 .scroll-cue::after {
   content: "";
   display: block;
-  width: 1px;
-  height: 2.5rem;
+  width: 1.5rem;
+  height: 2.25rem;
   margin-top: .75rem;
-  background: currentColor;
-  animation: cue 2.2s var(--ease) infinite;
-  transform-origin: top;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v30M3 23l9 10 9-10'/%3E%3C/svg%3E") no-repeat center / contain;
+  animation: cue 1.8s var(--ease) infinite;
 }
 @keyframes cue {
-  0% { transform: scaleY(0); }
-  60% { transform: scaleY(1); opacity: 1; }
-  100% { transform: scaleY(1); opacity: 0; }
+  0%, 100% { transform: translateY(0); opacity: .75; }
+  50% { transform: translateY(.6rem); opacity: 1; }
 }
 
 /* ---------- Photos ---------- */
@@ -529,6 +558,18 @@ h3 {
   line-height: 1;
   color: var(--ink);
 }
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--line);
+}
+.stat-row .stat { margin: 0; font-size: .9rem; }
+.stat-row .stat-number { font-size: clamp(1.9rem, 1.2rem + 3.5vw, 3.6rem); margin-bottom: .3rem; }
+.closing-note { margin-bottom: 3rem; }
 
 /* Slogans */
 .slogans li {

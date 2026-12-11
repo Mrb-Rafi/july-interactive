@@ -73,6 +73,7 @@ These play once, at the moment described, over the background.
 | `slot-click` | The reader taps the camera (09) | A small empty click: a card slot with nothing in it. | < 0.5 s | 70% |
 | `profile-flip` | Black circles turn red (11). Plays on every fourth flip, so it doesn't overwhelm. | A very soft tap or pop. | < 0.3 s | 25% |
 | `counter-tick` | Each step of July 31 → 36 (11) | A heavy, stamp-like tick, like a calendar page or a drumbeat. | < 1 s | 60% |
+| `knock` | Scene 06 comes into view, and each time the reader picks a door | A knock on a door. | 1–4 s | 70% |
 | `notification` | Each anonymous post arrives (12) | A phone notification ping. | < 0.5 s | 50% |
 | `stamp` | A "Debunked" or "Verified" stamp lands (12) | A rubber stamp hitting paper. | < 0.5 s | 70% |
 | `cheer-cut` | The confetti starts (13). It is **cut off** when the confetti freezes, about 1.4 s in. | A celebration (cheering, party poppers) that would carry on if it weren't stopped. | 3–5 s | 70% |

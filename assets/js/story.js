@@ -135,4 +135,26 @@
     activate(start);
     onScroll();
   })();
+
+  /* Cover: keep the spotlight on the raised finger, wherever the crop puts it. */
+  (function fingerSpotlight() {
+    var fig = document.querySelector('.scene-cover .photo-cover');
+    var img = fig && fig.querySelector('img');
+    if (!img) return;
+    var FX = 0.609, FY = 0.36;   // the raised hand, as a fraction of the photo
+    var POS_X = 0.61, POS_Y = 0.30; // must match object-position in story.css
+    function place() {
+      var w = fig.clientWidth, h = fig.clientHeight;
+      var nw = img.naturalWidth || 1600, nh = img.naturalHeight || 1205;
+      var scale = Math.max(w / nw, h / nh);
+      var dw = nw * scale, dh = nh * scale;
+      var x = (w - dw) * POS_X + FX * dw;
+      var y = (h - dh) * POS_Y + FY * dh;
+      fig.style.setProperty('--fx', Math.round(x) + 'px');
+      fig.style.setProperty('--fy', Math.round(y) + 'px');
+      fig.style.setProperty('--fr', Math.round(Math.max(70, dh * 0.13)) + 'px');
+    }
+    if (img.complete) place(); else img.addEventListener('load', place);
+    window.addEventListener('resize', place);
+  })();
 })();
