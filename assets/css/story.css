@@ -358,6 +358,20 @@ h3 {
   }
 }
 .cover h1, .scene-cover h1 { text-shadow: 0 2px 18px rgb(0 0 0 / .55); }
+/* The cover always fits in the first screen: sizes follow the screen's height as well as its width. */
+.scene-cover {
+  height: 100vh;
+  height: 100svh;
+  min-height: 34rem;
+  padding-top: calc(var(--hud-h) + 1rem);
+  padding-bottom: calc(clamp(.75rem, 3vw, 1.5rem) + 3.25rem); /* clear of the sound button */
+  overflow: hidden;
+}
+.scene-cover h1 { font-size: clamp(2.4rem, min(9.5vw, 10.5svh), 7rem); }
+.scene-cover .dek { font-size: clamp(1rem, min(.8rem + 1vw, 2.6svh), 1.45rem); }
+.scene-cover .cover-text > * + * { margin-top: clamp(.6rem, 2svh, 1.25rem); }
+.scene-cover .content-note { font-size: clamp(.78rem, 1.8svh, .9rem); }
+.scene-cover .scroll-cue::after { height: clamp(1.5rem, 4svh, 2.25rem); margin-top: .5rem; }
 .cover-text {
   position: relative;
   max-width: 48rem;
@@ -399,6 +413,9 @@ h3 {
 
 /* ---------- Photos ---------- */
 .photo { margin: 0; }
+/* Photos keep the scene's gap above them, a little larger, and a gap below. */
+.scene-inner > * + .photo, .scene-inner > * + .photo-gallery { margin-top: clamp(2rem, 5vh, 3rem); }
+.scene-inner > .photo + * { margin-top: clamp(2rem, 5vh, 3rem); }
 .photo-frame {
   display: block;
   width: 100%;
@@ -1566,6 +1583,26 @@ button.strike-target.is-struck::after { transform: scaleX(1); background: var(--
 .sound-toggle[aria-pressed="false"] .sound-waves { display: none; }
 .sound-toggle[aria-pressed="true"] .sound-mute { display: none; }
 .sound-toggle[aria-pressed="true"] { border-color: var(--accent); }
+.sound-caption {
+  position: fixed;
+  left: clamp(.75rem, 3vw, 1.5rem);
+  bottom: calc(clamp(.75rem, 3vw, 1.5rem) + 2.9rem);
+  z-index: 55;
+  max-width: min(22rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: .55rem .8rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: .78rem;
+  line-height: 1.4;
+  box-shadow: 0 4px 18px rgb(0 0 0 / .3);
+  opacity: 0;
+  transform: translateY(.4rem);
+  pointer-events: none;
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+}
+.sound-caption.is-on { opacity: 1; transform: none; }
 
 /* ---------- Scroll reveal (JS only) ---------- */
 .js .reveal {

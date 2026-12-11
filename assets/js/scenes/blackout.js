@@ -50,8 +50,7 @@
     var stage = el('div', 'bo-stage');
     var cut = el('p', 'bo-cut');
     cut.setAttribute('aria-hidden', 'true');
-    cut.textContent = first.slice(0, first.indexOf('cut off') + 10); // stops mid-word: "…cut off fr"
-    cut.appendChild(el('span', 'bo-spinner'));
+    cut.textContent = first; // the whole sentence stays in view above the offline panel
 
     var panel = el('div', 'bo-offline');
     panel.innerHTML =

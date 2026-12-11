@@ -21,6 +21,20 @@
   };
   var FADE_MS = 1500;
 
+  /* Shown beside the sound button while these backgrounds play. */
+  var CAPTIONS = {
+    'crowd-chant': 'Playing now: slogans from a real protest at the University of Rajshahi, 15 July 2024, recorded by Korikath volunteers.',
+    'crowd-distant': 'Playing now: chanting from a real protest in Rangpur, 3 August 2024, recorded by Korikath volunteers.'
+  };
+  var caption = null;
+
+  function updateCaption() {
+    if (!caption) return;
+    var text = enabled && unlocked && currentBed ? CAPTIONS[currentBed] : null;
+    if (text) caption.textContent = text;
+    caption.classList.toggle('is-on', !!text);
+  }
+
   var files = {};        // cue name → file path, from the manifest
   var enabled = true;
   try { if (localStorage.getItem('redjuly-sound') === 'off') enabled = false; } catch (e) { /* private mode */ }
@@ -64,6 +78,7 @@
     if (name === currentBed) return;
     var old = currentBed ? beds[currentBed] : null;
     currentBed = name || null;
+    updateCaption();
     if (old) fade(old, 0, FADE_MS, function () { if (beds[currentBed] !== old) old.pause(); });
     if (!enabled || !unlocked || !name) return;
     var a = audioFor(name, true);
@@ -123,6 +138,7 @@
       Object.keys(shots).forEach(function (k) { shots[k].pause(); });
       currentBed = null;
     }
+    updateCaption();
   }
 
   function makeButton() {
@@ -139,6 +155,10 @@
     // Early in the tab order (right after the skip link), so keyboard readers can mute at once.
     var skip = document.querySelector('.skip-link');
     if (skip) skip.after(button); else document.body.prepend(button);
+    caption = document.createElement('p');
+    caption.className = 'sound-caption';
+    caption.setAttribute('role', 'status');
+    button.after(caption);
   }
 
   window.RedJulySound = {
