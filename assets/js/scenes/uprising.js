@@ -346,4 +346,38 @@
       }
     }, 0.2);
   })();
+
+  /* ---------------------------------------------------------
+     Scene 11: the wall graffiti flips to the Bangla original
+     --------------------------------------------------------- */
+  (function graffiti() {
+    var list = document.querySelector('[data-interaction="graffiti"]');
+    if (!list) return;
+    var items = Array.prototype.slice.call(list.querySelectorAll('li[data-bn]'));
+    items.forEach(function (li) {
+      var en = li.textContent.trim();
+      var b = el('button', 'gf');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', 'false');
+      var sEn = el('span', 'gf-en', en);
+      var sBn = el('span', 'gf-bn', li.dataset.bn);
+      sBn.lang = 'bn';
+      sBn.setAttribute('aria-hidden', 'true');
+      b.appendChild(sEn);
+      b.appendChild(sBn);
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', String(on));
+        sEn.setAttribute('aria-hidden', String(on));
+        sBn.setAttribute('aria-hidden', String(!on));
+        if (window.RedJulySound) window.RedJulySound.play('slot-click');
+      });
+      li.textContent = '';
+      li.appendChild(b);
+    });
+    list.classList.add('has-flip');
+    var hint = el('p', 'pf-hint gf-hint', 'Tap a wall line to see it in the original Bangla.');
+    hint.setAttribute('aria-hidden', 'true');
+    list.after(hint);
+  })();
 })();
