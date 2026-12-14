@@ -37,6 +37,7 @@ PHOTOS = {
     "police":    "Moments_of_violence_during_anti-discrimination_student_protests_17.jpg",
     "iconic":    "7.Bangladesh_quota_reform_movement_2024.jpg",
     "rally":     "People_celebrating_victory_after_one_point_movement_in_Malibag,_Dhaka_19.jpg",
+    "champion":  "Children_playing_in_the_rice_mill.jpg",
 }
 
 

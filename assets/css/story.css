@@ -1522,6 +1522,10 @@ button.strike-target.is-struck::after { transform: scaleX(1); background: var(--
 /* Without motion: pieces scattered and still */
 [data-interaction="confetti"].is-frozen:not(.is-falling) .cf-piece { top: calc(var(--y, 40) * 1%); transform: rotate(var(--spin)); }
 
+/* Scene 13: the winning photo starts in colour, then drains to grey */
+#s13 .photo-champion img { transition: filter 2400ms var(--ease); }
+#s13 .photo-champion.is-grey img { filter: grayscale(1) brightness(.85); }
+
 /* Scene 14: colour returns */
 #s14 .photo img { transition: filter 2400ms var(--ease); }
 #s14 .photo.is-grey img { filter: grayscale(1) brightness(.85); }

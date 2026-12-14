@@ -88,5 +88,15 @@
       1600,
       2400
     ]
+  },
+  "champion": {
+    "file": "Children_playing_in_the_rice_mill.jpg",
+    "width": 3840,
+    "height": 2561,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
   }
 }

@@ -71,6 +71,18 @@
   })();
 
   /* ---------------------------------------------------------
+     Scene 13: the winning photo loses its colour
+     --------------------------------------------------------- */
+  (function champion() {
+    var fig = document.querySelector('#s13 .photo-champion');
+    if (!fig) return;
+    if (reduceMotion) { fig.classList.add('is-grey'); return; }
+    onceVisible(fig, function () {
+      setTimeout(function () { fig.classList.add('is-grey'); }, 1600);
+    }, 0.6);
+  })();
+
+  /* ---------------------------------------------------------
      Scene 14: colour returns
      --------------------------------------------------------- */
   (function rally() {
