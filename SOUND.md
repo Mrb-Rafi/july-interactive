@@ -50,7 +50,7 @@ Each one loops while its scene is on screen. When the reader moves between scene
 | `drone` | 09 Mahmudur and the memory card | A low, sustained, uneasy tone. No melody. | 30–60 s | 40% |
 | `crowd-distant` | 10 Rayhan on the rooftop | A crowd heard from a rooftop: far away, with surges. | 45–90 s | 45% |
 | `crowd-chant` | 11 Red July | A crowd chanting together, growing in strength. | 30–60 s | 50% |
-| `victory` | 14 July 36 | Celebration in the streets: cheering, horns, release. | 30–60 s | 50% |
+| `victory` | 14 July 36, and 15 Where the photo went | Celebration in the streets: cheering, horns, release. | 30–60 s | 50% |
 | `dawn` | 15 What they learned, Closing | Early morning: birds, a quiet street waking up. Gentle and open. | 45–90 s | 35% |
 
 The cover (00) and the flashback (13) have no background, on purpose. They are silent apart from their one-offs.
