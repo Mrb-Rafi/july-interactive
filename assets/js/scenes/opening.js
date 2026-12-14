@@ -135,36 +135,34 @@
     win.innerHTML = '<div class="window-frame"><span></span><span></span><span></span><span></span></div><div class="searchlight"></div>';
     choice.parentNode.insertBefore(win, choice);
 
+    // Each outcome sits right after its own button, so on a phone it opens under the box that was tapped.
+    // Choosing the other option swaps the answer.
     var buttons = el('div', 'choice-buttons');
+    var pairs = [];
     options.forEach(function (opt, n) {
       var h = opt.querySelector('h3');
       var p = opt.querySelector('p');
-      p.id = 'heli-outcome-' + n;
+      opt.id = 'heli-outcome-' + n;
       var b = el('button', 'choice-button', h.textContent);
       b.type = 'button';
       b.setAttribute('aria-expanded', 'false');
-      b.setAttribute('aria-controls', p.id);
-      buttons.appendChild(b);
+      b.setAttribute('aria-controls', opt.id);
       opt.classList.add('is-collapsed');
+      buttons.appendChild(b);
+      buttons.appendChild(opt);
+      pairs.push({ b: b, opt: opt });
 
       b.addEventListener('click', function () {
-        opt.classList.remove('is-collapsed');
-        opt.classList.add('is-chosen');
-        b.setAttribute('aria-expanded', 'true');
-        b.classList.add('is-chosen');
+        if (b.classList.contains('is-chosen')) return;
+        pairs.forEach(function (x) {
+          var me = x.b === b;
+          x.opt.classList.toggle('is-collapsed', !me);
+          x.opt.classList.toggle('is-chosen', me);
+          x.b.classList.toggle('is-chosen', me);
+          x.b.setAttribute('aria-expanded', String(me));
+        });
         choice.classList.add('has-choice');
         win.classList.add('is-dark');
-        var other = choice.querySelector('.option.is-collapsed');
-        if (other && !choice.querySelector('.choice-other')) {
-          var again = el('button', 'choice-other', 'See the other choice');
-          again.type = 'button';
-          again.addEventListener('click', function () {
-            choice.querySelectorAll('.option').forEach(function (o) { o.classList.remove('is-collapsed'); });
-            buttons.querySelectorAll('.choice-button').forEach(function (x) { x.setAttribute('aria-expanded', 'true'); });
-            again.remove();
-          });
-          choice.appendChild(again);
-        }
         announce(p.textContent);
       });
     });

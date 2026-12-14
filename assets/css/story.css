@@ -489,7 +489,7 @@ h3 {
 }
 
 /* ---------- Cards, choices, lists ---------- */
-:where(.cards, .pocket-items, .lessons, .slogans, .credits, .press-note ul, .timeline) {
+:where(.cards, .pocket-items, .lessons, .slogans, .credits, .press-note ul, .timeline, .reuses) {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -759,7 +759,14 @@ button.strike-target.is-struck::after { transform: scaleX(1); background: var(--
   display: grid;
   gap: .75rem;
 }
-@media (min-width: 600px) { .choice-buttons { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 600px) {
+  .choice-buttons { grid-template-columns: 1fr 1fr; }
+  /* Side by side, the buttons share the first row and the chosen outcome spans the row below. */
+  .choice-buttons > .choice-button { grid-row: 1; }
+  .choice-buttons > .option { grid-row: 2; grid-column: 1 / -1; }
+}
+.choice-buttons > .option { margin-top: 0; }
+.choice-buttons > .choice-button.is-chosen + .option { margin-top: -.25rem; }
 .choice-button, .choice-other, .pocket-button {
   display: block;
   width: 100%;
@@ -1525,6 +1532,40 @@ button.strike-target.is-struck::after { transform: scaleX(1); background: var(--
 /* Scene 13: the winning photo starts in colour, then drains to grey */
 #s13 .photo-champion img { transition: filter 2400ms var(--ease); }
 #s13 .photo-champion.is-grey img { filter: grayscale(1) brightness(.85); }
+
+/* Scene 14b: where the photo went */
+.stat-row.stat-row-2 { grid-template-columns: 1fr 1fr; }
+.parliament-card {
+  display: grid;
+  gap: 1rem 1.5rem;
+  padding: 1.25rem;
+  border-top: 6px solid #006548;
+  background: var(--surface);
+}
+@media (min-width: 42rem) { .parliament-card { grid-template-columns: 16rem 1fr; align-items: start; } }
+.parliament-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.parliament-label { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #006548; }
+.parliament-card h3 { margin-top: .35rem; font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); line-height: 1.1; text-transform: uppercase; }
+.parliament-text > p:not(.parliament-label) { margin-top: .6rem; }
+.parliament-text .reuse-credit { margin-top: .9rem; }
+.reuses { display: grid; gap: .9rem; }
+@media (min-width: 42rem) { .reuses { grid-template-columns: 1fr 1fr; } }
+.reuse { padding: .9rem 1rem; border-left: 3px solid var(--accent); background: var(--surface); }
+.reuse-outlet { font-weight: 800; color: var(--ink); }
+.reuse-where { display: block; font-size: .8rem; color: var(--muted); }
+.reuse-credit { display: block; margin-top: .5rem; font-size: .88rem; line-height: 1.45; quotes: "“" "”"; }
+/* The credit line gets a highlighter stroke as it appears. */
+.reuse-credit mark {
+  color: inherit;
+  background: linear-gradient(transparent 55%, #F4D35E 55%) no-repeat 0 0 / 0% 100%;
+  transition: background-size 900ms var(--ease) 250ms;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.is-visible .reuse-credit mark, .reuse.is-visible .reuse-credit mark, .no-js .reuse-credit mark { background-size: 100% 100%; }
+.parliament-card.is-visible .reuse-credit mark { transition-delay: 700ms; }
+.source-note { font-size: .8rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .reuse-credit mark { transition: none; background-size: 100% 100%; } }
 
 /* Scene 14: colour returns */
 #s14 .photo img { transition: filter 2400ms var(--ease); }
