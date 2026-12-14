@@ -33,7 +33,7 @@
 
   var THEME_COLOURS = {
     paper: '#F2EDE4', night: '#0C0D10', red: '#7E0B12', ember: '#140708',
-    ash: '#2B2A29', flag: '#006A4E', dawn: '#F4EFE6'
+    ash: '#2B2A29', flag: '#006A4E', dawn: '#F4EFE6', hope: '#FFF4DA'
   };
 
   var current = null;

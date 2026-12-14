@@ -48,6 +48,7 @@ html[data-theme="ember"] { --bg: #140708; --ink: #EDE2DD; --muted: #9C8580; --ac
 html[data-theme="ash"]   { --bg: #2B2A29; --ink: #D3D0CB; --muted: #A29E98; --accent: #B5B0A8; --line: #D3D0CB24; --surface: #353432; }
 html[data-theme="flag"]  { --bar: #F42A41; --bg: #006A4E; --ink: #FFFFFF; --muted: #BFE3D6; --accent: #FFFFFF; --line: #FFFFFF33; --surface: #007A5A; }
 html[data-theme="dawn"]  { --bg: #F4EFE6; --ink: #13201B; --muted: #5E6A63; --accent: #006A4E; --line: #13201B26; --surface: #E7E6DA; }
+html[data-theme="hope"]  { --bg: #FFF4DA; --ink: #12352A; --muted: #4E665B; --accent: #B4440C; --line: #12352A26; --surface: #FFE7B3; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -1533,39 +1534,70 @@ button.strike-target.is-struck::after { transform: scaleX(1); background: var(--
 #s13 .photo-champion img { transition: filter 2400ms var(--ease); }
 #s13 .photo-champion.is-grey img { filter: grayscale(1) brightness(.85); }
 
-/* Scene 14b: where the photo went */
+/* Scene 14b: where the photo went. A warm, hopeful light after the dark scenes. */
+.scene-hope { overflow: hidden; }
+.scene-hope::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(70vh, 40rem);
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 0%, rgb(255 196 92 / .55), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgb(255 225 160 / .5), transparent 75%);
+  pointer-events: none;
+}
+.scene-hope .scene-inner { position: relative; }
+.scene-hope h2 { color: #0B5A3F; }
 .stat-row.stat-row-2 { grid-template-columns: 1fr 1fr; }
+.scene-hope .stat-number { color: #0B5A3F; }
+
 .parliament-card {
   display: grid;
-  gap: 1rem 1.5rem;
+  gap: 1.25rem 1.75rem;
   padding: 1.25rem;
   border-top: 6px solid #006548;
-  background: var(--surface);
+  background: #FFFFFF;
+  box-shadow: 0 18px 40px -22px rgb(18 53 42 / .45);
 }
-@media (min-width: 42rem) { .parliament-card { grid-template-columns: 16rem 1fr; align-items: start; } }
-.parliament-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (min-width: 42rem) { .parliament-card { grid-template-columns: 15rem 1fr; align-items: start; } }
+.parliament-cover { display: block; max-width: 18rem; margin-inline: auto; transform: rotate(-1.5deg); box-shadow: 0 10px 24px -10px rgb(0 0 0 / .45); transition: transform 300ms var(--ease); }
+.parliament-cover:hover, .parliament-cover:focus-visible { transform: rotate(0) scale(1.02); }
+.parliament-cover img { display: block; width: 100%; height: auto; }
 .parliament-label { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #006548; }
 .parliament-card h3 { margin-top: .35rem; font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); line-height: 1.1; text-transform: uppercase; }
 .parliament-text > p:not(.parliament-label) { margin-top: .6rem; }
-.parliament-text .reuse-credit { margin-top: .9rem; }
-.reuses { display: grid; gap: .9rem; }
+.parliament-credit-label { font-size: .85rem; color: var(--muted); }
+.parliament-credit { display: block; width: 100%; height: auto; margin-top: .4rem; border: 1px solid var(--line); outline: 3px solid #FFD166; outline-offset: 2px; }
+.parliament-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1rem !important; font-weight: 700; }
+.parliament-pdf { padding: .55rem .9rem; background: #006548; color: #fff; text-decoration: none; }
+.parliament-pdf:hover { background: #0B5A3F; }
+.parliament-links a:not(.parliament-pdf) { align-self: center; }
+
+.reuses { display: grid; gap: 1.1rem; }
 @media (min-width: 42rem) { .reuses { grid-template-columns: 1fr 1fr; } }
-.reuse { padding: .9rem 1rem; border-left: 3px solid var(--accent); background: var(--surface); }
+.reuse { display: flex; flex-direction: column; background: #FFFFFF; box-shadow: 0 12px 30px -20px rgb(18 53 42 / .5); }
+.reuse-shot { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 3px solid var(--accent); }
+.reuse-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 500ms var(--ease); }
+.reuse:hover .reuse-shot img { transform: scale(1.03); }
+.reuse-body { padding: .85rem 1rem 1rem; }
 .reuse-outlet { font-weight: 800; color: var(--ink); }
 .reuse-where { display: block; font-size: .8rem; color: var(--muted); }
 .reuse-credit { display: block; margin-top: .5rem; font-size: .88rem; line-height: 1.45; quotes: "“" "”"; }
 /* The credit line gets a highlighter stroke as it appears. */
 .reuse-credit mark {
   color: inherit;
-  background: linear-gradient(transparent 55%, #F4D35E 55%) no-repeat 0 0 / 0% 100%;
+  background: linear-gradient(transparent 55%, #FFD166 55%) no-repeat 0 0 / 0% 100%;
   transition: background-size 900ms var(--ease) 250ms;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-.is-visible .reuse-credit mark, .reuse.is-visible .reuse-credit mark, .no-js .reuse-credit mark { background-size: 100% 100%; }
-.parliament-card.is-visible .reuse-credit mark { transition-delay: 700ms; }
-.source-note { font-size: .8rem; color: var(--muted); }
-@media (prefers-reduced-motion: reduce) { .reuse-credit mark { transition: none; background-size: 100% 100%; } }
+.reuse.is-visible .reuse-credit mark, .no-js .reuse-credit mark { background-size: 100% 100%; }
+.js .reuse.reveal:nth-child(even) { transition-delay: 120ms; }
+.source-note { font-size: .78rem; line-height: 1.5; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .reuse-credit mark { transition: none; background-size: 100% 100%; }
+  .parliament-cover { transform: none; }
+}
 
 /* Scene 14: colour returns */
 #s14 .photo img { transition: filter 2400ms var(--ease); }
